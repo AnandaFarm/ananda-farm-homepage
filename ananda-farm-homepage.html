@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananda Farm — Happiness Grows Here | Terra Ceia Island, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       CSS VARIABLES — ANANDA FARM BRAND PALETTE
+    ===================================================== */
+    :root {
+      --navy:            #00274C;
+      --primary-blue:    #14667C;
+      --cream:           #FFF8EC;
+      --bay-blue:        #65AFBA;
+      --sunflower-orange:#E9B200;
+      --dragonfruit-pink:#EE4F8F;
+      --pelican-orange:  #F29754;
+      --happiness-pink:  #F2D5D4;
+      --sunflower-yellow:#FFE598;
+      --coral-red:       #E05E5E;
+      --white:           #FFFFFF;
+      --text-dark:       #1A1A1A;
+      --font-body:       'Poppins', sans-serif;
+      --font-display:    'Playfair Display', Georgia, serif;
+      --shadow-sm:       0 2px 12px rgba(0,39,76,0.08);
+      --shadow-md:       0 8px 32px rgba(0,39,76,0.14);
+      --shadow-lg:       0 20px 60px rgba(0,39,76,0.2);
+      --radius:          10px;
+      --transition:      0.25s ease;
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+
+    /* =====================================================
+       UTILITIES
+    ===================================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .text-center { text-align: center; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 30px;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-pink {
+      background: var(--dragonfruit-pink);
+      color: var(--white);
+      border-color: var(--dragonfruit-pink);
+    }
+    .btn-pink:hover {
+      background: #d63d7e;
+      border-color: #d63d7e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(238,79,143,0.45);
+    }
+    .btn-ghost-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-ghost-white:hover {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--cream);
+      border-color: var(--navy);
+    }
+    .btn-navy:hover {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,39,76,0.35);
+    }
+    .btn-ghost-navy {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(255,248,236,0.5);
+    }
+    .btn-ghost-navy:hover {
+      background: var(--cream);
+      color: var(--navy);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* IMAGE PLACEHOLDERS */
+    .img-ph {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      line-height: 1.5;
+      min-height: inherit;
+    }
+
+    /* =====================================================
+       SECTION 1: STICKY NAV
+    ===================================================== */
+    #site-nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 9000;
+      padding: 22px 28px;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+    #site-nav.nav-scrolled {
+      background: var(--cream);
+      padding: 12px 28px;
+      box-shadow: 0 2px 24px rgba(0,39,76,0.12);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo-mark {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+    .nav-logo-words { line-height: 1.1; }
+    .nav-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: color 0.3s;
+      display: block;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.3s;
+      display: block;
+    }
+    #site-nav.nav-scrolled .nav-logo-name  { color: var(--navy); }
+    #site-nav.nav-scrolled .nav-logo-sub   { color: var(--primary-blue); }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-item { position: relative; }
+    .nav-item > a {
+      display: block;
+      padding: 9px 14px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      border-radius: 5px;
+      transition: background 0.2s, color 0.3s;
+    }
+    .nav-item > a:hover { background: rgba(255,255,255,0.12); }
+    #site-nav.nav-scrolled .nav-item > a { color: var(--navy); }
+    #site-nav.nav-scrolled .nav-item > a:hover { background: rgba(0,39,76,0.07); }
+
+    /* Dropdowns */
+    .nav-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: var(--white);
+      min-width: 210px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: 8px 0;
+      z-index: 100;
+      border-top: 3px solid var(--dragonfruit-pink);
+    }
+    .nav-item:hover .nav-dropdown { display: block; }
+    .nav-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-dropdown a:hover {
+      background: var(--cream);
+      color: var(--primary-blue);
+    }
+
+    /* Nav right actions */
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-tickets {
+      background: var(--dragonfruit-pink);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-tickets:hover {
+      background: #d63d7e;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 16px rgba(238,79,143,0.45);
+    }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+    #site-nav.nav-scrolled .nav-hamburger span { background: var(--navy); }
+
+    /* =====================================================
+       MOBILE NAV OVERLAY
+    ===================================================== */
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 9999;
+      flex-direction: column;
+      padding: 80px 36px 48px;
+      overflow-y: auto;
+    }
+    #mobile-nav.open { display: flex; }
+    .mob-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      background: none; border: none;
+      color: var(--cream); font-size: 2rem;
+      cursor: pointer; line-height: 1;
+    }
+    #mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: block;
+    }
+    .mob-tickets {
+      margin-top: 28px;
+      background: var(--dragonfruit-pink) !important;
+      color: var(--white) !important;
+      text-align: center;
+      padding: 18px 0 !important;
+      border-radius: 5px;
+      border-bottom: none !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* =====================================================
+       SECTION 2: HERO
+    ===================================================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg .img-ph {
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        #1b5e3b 0%,
+        #1a4a5c 25%,
+        #00274C 55%,
+        #1a3a2a 80%,
+        #0d3d4a 100%
+      );
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,30,55,0.15) 0%,
+        rgba(0,30,55,0.45) 40%,
+        rgba(0,30,55,0.72) 100%
+      );
+    }
+    /* Atmospheric light rays */
+    .hero-rays {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 65% 30%, rgba(101,175,186,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 75%, rgba(242,151,84,0.12) 0%, transparent 45%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      padding-top: 80px;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sunflower-yellow);
+      margin-bottom: 24px;
+    }
+    .hero-chip::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--sunflower-yellow);
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.02;
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sunflower-yellow);
+    }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      color: var(--happiness-pink);
+      font-weight: 400;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+    .hero-body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.88);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 38px;
+    }
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    .hero-location-sub {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.06em;
+    }
+
+    /* Scroll cue */
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+    .hero-scroll span {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 0.9; transform: scaleY(1.15); }
+    }
+
+    /* =====================================================
+       SECTION 3: IDENTITY STRIP
+    ===================================================== */
+    #identity {
+      background: var(--cream);
+      padding: 96px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle dot-pattern texture */
+    #identity::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(233,178,0,0.12) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .identity-header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .identity-header .section-label { color: var(--primary-blue); }
+    .identity-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.18;
+    }
+    .identity-header h2 em {
+      font-style: italic;
+      color: var(--dragonfruit-pink);
+    }
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .id-tile {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 38px 26px 32px;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .id-tile:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--bay-blue);
+    }
+    .id-tile::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      border-radius: 14px 14px 0 0;
+    }
+    .id-tile-1::before { background: var(--sunflower-orange); }
+    .id-tile-2::before { background: var(--dragonfruit-pink); }
+    .id-tile-3::before { background: var(--bay-blue); }
+    .id-tile-4::before { background: var(--pelican-orange); }
+
+    .tile-icon-wrap {
+      width: 76px; height: 76px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+    .id-tile-1 .tile-icon-wrap { background: #FFF3CD; }
+    .id-tile-2 .tile-icon-wrap { background: #FDEEF6; }
+    .id-tile-3 .tile-icon-wrap { background: #E8F5F7; }
+    .id-tile-4 .tile-icon-wrap { background: #FEF1E8; }
+
+    .id-tile h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .id-tile p {
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      color: #666;
+      line-height: 1.65;
+    }
+    .peter-note {
+      margin-top: 16px;
+      display: inline-block;
+      background: #FEF1E8;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--pelican-orange);
+      font-style: italic;
+    }
+
+    /* =====================================================
+       SECTION 4: SEASON SPOTLIGHT
+    ===================================================== */
+    #season {
+      overflow: hidden;
+    }
+    .camp-teaser-bar {
+      background: var(--sunflower-orange);
+      padding: 14px 28px;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .camp-teaser-bar a {
+      text-decoration: underline;
+      font-weight: 700;
+      color: var(--navy);
+      transition: opacity 0.2s;
+    }
+    .camp-teaser-bar a:hover { opacity: 0.75; }
+    .season-inner {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      min-height: 580px;
+    }
+    .season-photo { position: relative; overflow: hidden; }
+    .season-photo .img-ph {
+      height: 100%;
+      min-height: 500px;
+      background: linear-gradient(135deg, #52b788 0%, #40916c 35%, #2d6a4f 65%, #1b4332 100%);
+    }
+    .season-content {
+      background: var(--bay-blue);
+      padding: 72px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .season-content .section-label { color: rgba(255,255,255,0.65); }
+    .season-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.9rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .season-subhead {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--sunflower-yellow);
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+    .season-content p {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+    .season-dates {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .season-ctas { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+    /* =====================================================
+       SECTION 5: ATTRACTIONS GRID
+    ===================================================== */
+    #attractions {
+      background: var(--cream);
+      padding: 100px 28px;
+      position: relative;
+    }
+    /* Subtle warm texture */
+    #attractions::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(242,151,84,0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+    .att-header {
+      text-align: center;
+      margin-bottom: 56px;
+      position: relative;
+    }
+    .att-header .section-label { color: var(--primary-blue); }
+    .att-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .att-header p {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: #777;
+    }
+    .att-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto 44px;
+      position: relative;
+    }
+    .att-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      display: block;
+    }
+    .att-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lg);
+    }
+    .att-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    .att-img .img-ph { height: 100%; font-size: 0.65rem; }
+    .att-body { padding: 16px 18px 20px; }
+    .att-body h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .att-body p {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: #777;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .att-link {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color var(--transition);
+    }
+    .att-card:hover .att-link { color: var(--dragonfruit-pink); }
+    .att-cta { text-align: center; position: relative; }
+
+    /* =====================================================
+       SECTION 6: FOOD & DRINK
+    ===================================================== */
+    #food-drink {
+      background: var(--navy);
+      padding: 100px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    #food-drink::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(101,175,186,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 85%, rgba(242,151,84,0.09) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .fd-header {
+      text-align: center;
+      margin-bottom: 56px;
+      position: relative;
+    }
+    .fd-header .section-label { color: var(--bay-blue); }
+    .fd-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .fd-header p {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,248,236,0.65);
+    }
+    .venues-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto 52px;
+      position: relative;
+    }
+    .venue-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .venue-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--bay-blue);
+      transform: translateY(-7px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .venue-img { height: 200px; position: relative; overflow: hidden; }
+    .venue-img .img-ph { height: 100%; font-size: 0.65rem; }
+    .venue-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--dragonfruit-pink);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .venue-body { padding: 20px 22px 26px; }
+    .venue-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 9px;
+    }
+    .venue-body p {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,248,236,0.65);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .venue-link {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bay-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color var(--transition);
+    }
+    .venue-card:hover .venue-link { color: var(--sunflower-yellow); }
+    .fd-cta { text-align: center; position: relative; }
+
+    /* =====================================================
+       SECTION 7: SOCIAL PROOF
+    ===================================================== */
+    #reviews {
+      background: var(--happiness-pink);
+      padding: 100px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    #reviews::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(238,79,143,0.08) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .reviews-header .section-label { color: var(--dragonfruit-pink); }
+    .reviews-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 38px 34px 32px;
+      box-shadow: 0 4px 28px rgba(0,39,76,0.1);
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .review-card:nth-child(1) { transform: rotate(-1.4deg); }
+    .review-card:nth-child(2) { transform: rotate(0.6deg); }
+    .review-card:nth-child(3) { transform: rotate(-0.9deg); }
+    .review-card:hover {
+      transform: rotate(0deg) translateY(-5px) !important;
+      box-shadow: 0 16px 48px rgba(0,39,76,0.18);
+      z-index: 2;
+    }
+    .review-stamp {
+      position: absolute;
+      top: 14px; right: 16px;
+      width: 44px; height: 56px;
+      border: 1px solid #e0d8d0;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: var(--cream);
+    }
+    .review-stars {
+      color: var(--sunflower-orange);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+    .review-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.65;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .review-quote::before {
+      content: '\201C';
+      font-size: 3.5rem;
+      color: var(--dragonfruit-pink);
+      font-family: var(--font-display);
+      line-height: 0;
+      vertical-align: -0.55em;
+      margin-right: 2px;
+    }
+    .review-author {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary-blue);
+    }
+    .review-source {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: #aaa;
+      margin-top: 3px;
+    }
+
+    /* =====================================================
+       SECTION 8: SUMMER CAMP
+    ===================================================== */
+    #summer-camp { overflow: hidden; }
+    .camp-inner {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      min-height: 540px;
+    }
+    .camp-content {
+      background: var(--sunflower-yellow);
+      padding: 76px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .camp-content .section-label { color: rgba(0,39,76,0.55); }
+    .camp-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .camp-subhead {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      margin-bottom: 22px;
+    }
+    .camp-content p {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(0,39,76,0.8);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+    .camp-badge {
+      display: inline-block;
+      background: rgba(0,39,76,0.1);
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 30px;
+    }
+    .camp-urgency {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--coral-red);
+    }
+    .camp-photo { overflow: hidden; }
+    .camp-photo .img-ph {
+      height: 100%;
+      min-height: 500px;
+      background: linear-gradient(135deg, #f29754 0%, #e9b200 40%, #52b788 80%, #2d6a4f 100%);
+    }
+
+    /* =====================================================
+       SECTION 9: INSTAGRAM
+    ===================================================== */
+    #instagram {
+      background: var(--cream);
+      padding: 100px 28px;
+    }
+    .ig-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .ig-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .ig-handle {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--primary-blue);
+      font-weight: 500;
+    }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      max-width: 1200px;
+      margin: 0 auto 36px;
+    }
+    .ig-photo {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+    }
+    .ig-photo .img-ph {
+      height: 100%;
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .ig-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,39,76,0);
+      transition: background 0.25s;
+    }
+    .ig-photo:hover::after { background: rgba(0,39,76,0.22); }
+    .ig-cta { text-align: center; }
+    .ig-note {
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    /* =====================================================
+       SECTION 10: EMAIL CAPTURE
+    ===================================================== */
+    #email-capture {
+      background: var(--dragonfruit-pink);
+      padding: 88px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    #email-capture::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 8% 50%, rgba(255,255,255,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 92% 50%, rgba(0,39,76,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .email-inner {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .email-inner .section-label { color: rgba(255,255,255,0.65); }
+    .email-inner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .email-inner p {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .email-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .email-form input {
+      flex: 1;
+      min-width: 180px;
+      padding: 15px 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.14);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-form input::placeholder { color: rgba(255,255,255,0.6); }
+    .email-form input:focus { border-color: var(--white); }
+    .email-form button {
+      padding: 15px 30px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .email-form button:hover {
+      background: var(--primary-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,39,76,0.4);
+    }
+    .email-fine {
+      margin-top: 16px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* =====================================================
+       SECTION 11: FOOTER
+    ===================================================== */
+    footer {
+      background: var(--navy);
+      padding: 80px 28px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(
+        to right,
+        var(--dragonfruit-pink),
+        var(--sunflower-orange),
+        var(--sunflower-yellow),
+        var(--bay-blue),
+        var(--dragonfruit-pink)
+      );
+    }
+    footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(101,175,186,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 80%, rgba(242,151,84,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1.6fr 1.1fr;
+      gap: 52px;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      position: relative;
+      z-index: 1;
+    }
+    /* Col 1: Brand */
+    .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+    .footer-peter { width: 88px; height: 88px; margin-bottom: 4px; }
+    .footer-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--bay-blue);
+    }
+    .footer-desc {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,248,236,0.55);
+      line-height: 1.7;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .soc-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: rgba(255,248,236,0.65);
+      font-weight: 700;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .soc-icon:hover {
+      background: var(--dragonfruit-pink);
+      border-color: var(--dragonfruit-pink);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    /* Footer cols */
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bay-blue);
+      margin-bottom: 18px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a {
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      color: rgba(255,248,236,0.65);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-hours { display: flex; flex-direction: column; gap: 7px; }
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,248,236,0.65);
+    }
+    .hour-row .day { font-weight: 600; color: var(--cream); }
+    .footer-addr {
+      margin-top: 18px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: rgba(255,248,236,0.45);
+      line-height: 1.65;
+    }
+    .footer-tickets {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--dragonfruit-pink);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+    .footer-tickets:hover {
+      background: #d63d7e;
+      transform: translateY(-1px);
+    }
+    .footer-email-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .footer-email-form input {
+      flex: 1;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 5px;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      outline: none;
+      min-width: 0;
+    }
+    .footer-email-form input::placeholder { color: rgba(255,248,236,0.4); }
+    .footer-email-form button {
+      padding: 10px 14px;
+      background: var(--dragonfruit-pink);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+    .footer-email-form button:hover { background: #d63d7e; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-bottom p {
+      font-family: var(--font-body);
+      font-size: 0.73rem;
+      color: rgba(255,248,236,0.3);
+    }
+
+    /* =====================================================
+       RESPONSIVE BREAKPOINTS
+    ===================================================== */
+    @media (max-width: 1024px) {
+      .identity-grid    { grid-template-columns: repeat(2, 1fr); }
+      .att-grid         { grid-template-columns: repeat(3, 1fr); }
+      .venues-grid      { grid-template-columns: repeat(2, 1fr); }
+      .ig-grid          { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid      { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 820px) {
+      .nav-links        { display: none; }
+      .nav-hamburger    { display: flex; }
+      .season-inner     { grid-template-columns: 1fr; }
+      .season-content   { padding: 52px 36px; }
+      .att-grid         { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid     { grid-template-columns: 1fr; }
+      .review-card:nth-child(1),
+      .review-card:nth-child(2),
+      .review-card:nth-child(3) { transform: none; }
+      .camp-inner       { grid-template-columns: 1fr; }
+      .camp-content     { padding: 52px 36px; }
+      .ig-grid          { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .identity-grid    { grid-template-columns: 1fr; }
+      .venues-grid      { grid-template-columns: 1fr; }
+      .hero-headline    { font-size: 2.4rem; }
+      .hero-ctas        { flex-direction: column; align-items: flex-start; }
+      .email-form       { flex-direction: column; }
+      .email-form input { min-width: 100%; }
+      .ig-grid          { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid      { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================
+     MOBILE NAV OVERLAY
+===================================================== -->
+<div id="mobile-nav">
+  <button class="mob-close" onclick="closeMobileNav()">✕</button>
+  <a href="/visit-us/">Visit Us</a>
+  <a href="/activities/">Things To Do</a>
+  <a href="/food-drinks/">Eat &amp; Drink</a>
+  <a href="/events/">Events</a>
+  <a href="/about-us/our-story/">Our Farm</a>
+  <a href="https://anandafarm.ticketspice.com/ananda-farm-2026-season" class="mob-tickets">Buy Tickets →</a>
+</div>
+
+<!-- =====================================================
+     SECTION 1: STICKY NAVIGATION
+===================================================== -->
+<nav id="site-nav">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="/" class="nav-logo">
+      <svg class="nav-logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="21" r="21" fill="rgba(255,255,255,0.13)"/>
+        <!-- Pelican body -->
+        <ellipse cx="21" cy="17" rx="8" ry="9.5" fill="white" opacity="0.95"/>
+        <ellipse cx="21" cy="28" rx="10" ry="8" fill="white" opacity="0.75"/>
+        <!-- Beak -->
+        <path d="M29 18 L37 19 L36 22 L29 20 Z" fill="#F29754" opacity="0.95"/>
+        <!-- Beak pouch -->
+        <ellipse cx="32" cy="21.5" rx="4.5" ry="2.5" fill="#E9B200" opacity="0.8"/>
+        <!-- Eye -->
+        <circle cx="27" cy="14.5" r="2.2" fill="#00274C"/>
+        <circle cx="27.6" cy="14" r="0.8" fill="white"/>
+        <!-- Feet -->
+        <ellipse cx="21" cy="34.5" rx="6" ry="3" fill="#F29754" opacity="0.75"/>
+        <!-- Wing hints -->
+        <ellipse cx="13" cy="24" rx="5" ry="9" fill="#65AFBA" opacity="0.5" transform="rotate(-18 13 24)"/>
+        <ellipse cx="29" cy="24" rx="5" ry="9" fill="#65AFBA" opacity="0.5" transform="rotate(18 29 24)"/>
+        <!-- Flower / item in beak -->
+        <circle cx="37" cy="17" r="2.5" fill="#EE4F8F" opacity="0.85"/>
+        <circle cx="37" cy="17" r="1.1" fill="#FFE598"/>
+      </svg>
+      <div class="nav-logo-words">
+        <span class="nav-logo-name">Ananda Farm</span>
+        <span class="nav-logo-sub">Terra Ceia Island, FL</span>
+      </div>
+    </a>
+
+    <!-- Nav links -->
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="/visit-us/">Visit Us</a>
+        <div class="nav-dropdown">
+          <a href="/about-us/farm-map/">Plan Your Visit</a>
+          <a href="/location/">Location &amp; Directions</a>
+          <a href="/about-us/faq/">Hours &amp; Admission</a>
+          <a href="/about-us/faq/">FAQ</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="/activities/">Things To Do</a>
+        <div class="nav-dropdown">
+          <a href="/activities/">All Attractions</a>
+          <a href="/activities/flower-picking/">U-Pick Flowers</a>
+          <a href="/activities/">Dragon Fruit Treehouse</a>
+          <a href="/activities/gem-mining/">Gem Mining</a>
+          <a href="/activities/">Playground &amp; Slides</a>
+          <a href="/activities/arts-music/">Arts &amp; Music</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="/food-drinks/">Eat &amp; Drink</a>
+        <div class="nav-dropdown">
+          <a href="/food-drinks/the-nest/">The Nest Rooftop</a>
+          <a href="/food-drinks/twisted-roots-tavern/">Twisted Roots Tavern</a>
+          <a href="/food-drinks/harvest-crust-pizzeria/">Harvest Crust Pizzeria</a>
+          <a href="/food-drinks/the-flour-shop/">The Flour Shop</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="/events/">Events</a>
+        <div class="nav-dropdown">
+          <a href="/events/easter-weekend/">Easter Weekend</a>
+          <a href="/events/summer-camp/">Summer Camp</a>
+          <a href="/events/birthday-parties/">Birthday Parties</a>
+          <a href="/events/">All Events</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="/about-us/our-story/">Our Farm</a>
+        <div class="nav-dropdown">
+          <a href="/about-us/our-story/">Our Story</a>
+          <a href="/about-us/farm-map/">Farm Map</a>
+          <a href="/join-our-team/">Join Our Team</a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <a href="https://anandafarm.ticketspice.com/ananda-farm-2026-season" class="nav-tickets">Buy Tickets</a>
+      <div class="nav-hamburger" onclick="openMobileNav()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- =====================================================
+     SECTION 2: HERO
+===================================================== -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="img-ph" style="height:100%;">
+      [VIDEO / PHOTO: Full-screen aerial drone shot — 40-acre farm at golden hour. Rows of tropical flower fields in bloom. Families walking paths. Palm trees. Florida sky. Warm and lush. Autoplay, muted, loop.]
+    </div>
+  </div>
+  <div class="hero-rays"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <span class="hero-chip">Terra Ceia Island · Florida · Est. 2021</span>
+    <h1 class="hero-headline">Sun. Soil.<br><em>Pure Florida Magic.</em></h1>
+    <p class="hero-tagline">Happiness Grows Here</p>
+    <p class="hero-body">
+      40 acres of tropical adventure — live music every weekend, farm-to-table dining, U-Pick flowers, and more play than your kids can handle.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://anandafarm.ticketspice.com/ananda-farm-2026-season" class="btn btn-pink">Buy Tickets Now</a>
+      <a href="/about-us/farm-map/" class="btn btn-ghost-white">Plan Your Visit</a>
+    </div>
+    <p class="hero-location-sub">45 minutes from Tampa &nbsp;·&nbsp; 25 minutes from Sarasota &nbsp;·&nbsp; 579 Ken Hubbard Rd, Terra Ceia, FL</p>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 3: IDENTITY STRIP
+===================================================== -->
+<section id="identity">
+  <div class="container">
+    <div class="identity-header">
+      <span class="section-label">What Is Ananda Farm?</span>
+      <h2>Part Farm. Part Festival.<br><em>All Florida.</em></h2>
+    </div>
+
+    <div class="identity-grid">
+
+      <!-- Tile 1: Kids Play -->
+      <div class="id-tile id-tile-1">
+        <div class="tile-icon-wrap">🌴</div>
+        <h3>Kids' Play Kingdom</h3>
+        <p>The Dragon Fruit Lair Treehouse. The Pineapple Plunge Slide. The Corn Pit. Gem Mining. Jumping Pillows. A trike track. A hay castle. All included with general admission.</p>
+      </div>
+
+      <!-- Tile 2: Music -->
+      <div class="id-tile id-tile-2">
+        <div class="tile-icon-wrap">🎸</div>
+        <h3>Live Music Every Weekend</h3>
+        <p>Local artists perform every Friday through Sunday. Grab a craft cocktail from Twisted Roots, find your spot in the shade, and let the music carry you.</p>
+      </div>
+
+      <!-- Tile 3: Dining -->
+      <div class="id-tile id-tile-3">
+        <div class="tile-icon-wrap">🍕</div>
+        <h3>Farm-to-Table Dining</h3>
+        <p>Four distinct venues. One Michelin-trained kitchen. Rooftop wine dinners, wood-fired pizza, craft cocktails, artisan donuts at sunrise. You'll eat well here.</p>
+      </div>
+
+      <!-- Tile 4: Flowers + Peter -->
+      <div class="id-tile id-tile-4">
+        <div class="tile-icon-wrap">🌸</div>
+        <h3>U-Pick Flowers</h3>
+        <p>Cut your own bouquet from tropical flower fields every spring weekend. Zinnias, sunflowers, and exotic varieties you won't find anywhere else in the bay. Grab your bucket.</p>
+        <!-- NOTE TO RYAN: Replace this with actual Peter the Pelican PNG when available -->
+        <span class="peter-note">🐦 Peter says: "Don't miss the zinnias this weekend!"</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 4: SPRING SEASON SPOTLIGHT
+===================================================== -->
+<section id="season">
+
+  <!-- Summer Camp teaser bar -->
+  <div class="camp-teaser-bar">
+    ☀️ &nbsp;Summer Camp registration is now OPEN —
+    <a href="/events/summer-camp/">Reserve your child's spot &rarr;</a>
+  </div>
+
+  <div class="season-inner">
+
+    <!-- Photo -->
+    <div class="season-photo">
+      <div class="img-ph" style="min-height:560px; background:linear-gradient(135deg,#52b788 0%,#40916c 30%,#2d6a4f 65%,#1b4332 100%);">
+        [PHOTO: Wide-angle shot of flower field in full bloom. Rows of sunflowers, zinnias, tropical varieties. Family or couple mid-frame cutting flowers. Morning golden light. Vibrant, lush, saturated color.]
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="season-content">
+      <span class="section-label">Now in Season</span>
+      <h2>Spring Has Bloomed<br>on Terra Ceia</h2>
+      <p class="season-subhead">U-Pick Flowers are open — come cut your own tropical bouquet</p>
+      <p>From zinnia to sunflower to exotic tropical varieties you won't find anywhere else in the bay, the farm is alive right now. Grab your bucket. Get your hands dirty. It's the therapy you didn't know you needed.</p>
+      <div class="season-dates">
+        📅 &nbsp;Saturdays &amp; Sundays · April through May · Included with General Admission
+      </div>
+      <div class="season-ctas">
+        <a href="https://anandafarm.ticketspice.com/ananda-farm-2026-season" class="btn btn-navy" style="background:white; color:var(--primary-blue); border-color:white;">Get Your Tickets</a>
+        <a href="/activities/flower-picking/" class="btn btn-ghost-white">Learn About Flower Picking</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 5: ATTRACTIONS GRID
+===================================================== -->
+<section id="attractions">
+  <div class="container">
+
+    <div class="att-header">
+      <span class="section-label">At the Farm</span>
+      <h2>There's Always More to Explore</h2>
+      <p>All attractions included with general admission</p>
+    </div>
+
+    <div class="att-grid">
+
+      <a href="/activities/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#2d6a4f,#1b4332);">[PHOTO: Dragon Fruit Lair Treehouse — iconic tropical structure, dragon fruit vines, family posing for photo, golden hour]</div></div>
+        <div class="att-body">
+          <h3>Dragon Fruit Lair Treehouse</h3>
+          <p>The most Instagrammable spot on the island. Seriously — you'll post this one.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/flower-picking/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#f7b2bd,#ee4f8f,#c9184a);">[PHOTO: Close-up of colorful flower rows — sunflowers, zinnias, tropical blooms. Child reaching to cut a stem, face lit with joy]</div></div>
+        <div class="att-body">
+          <h3>U-Pick Flowers</h3>
+          <p>Cut your own tropical bouquet every spring weekend. The photo op you'll actually frame.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#f29754,#e76f51);">[PHOTO: Kids flying down Pineapple Plunge Slide — big smiles, arms out, pure speed and joy]</div></div>
+        <div class="att-body">
+          <h3>Pineapple Plunge Slide</h3>
+          <p>The most fun you'll have all weekend. Don't say we didn't warn you.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#89c2d9,#2c7da0,#014f86);">[PHOTO: Kids bouncing on jumping pillows — arms up, mid-air, wide smiles, blue sky background]</div></div>
+        <div class="att-body">
+          <h3>Jumping Pillows</h3>
+          <p>Burn off the energy. All of it. Parents will thank us later.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#e9b200,#f29754);">[PHOTO: Child pedaling trike on farm path, tropical trees on either side, warm afternoon light filtering through]</div></div>
+        <div class="att-body">
+          <h3>Trike Track</h3>
+          <p>Pedal power on the farm roads. Speed limits not enforced.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#d4a574,#a0522d);">[PHOTO: Kids diving headfirst into corn pit — corn kernels flying everywhere, delighted faces]</div></div>
+        <div class="att-body">
+          <h3>Corn Pit</h3>
+          <p>Dive in. Every kid's wish come true. Every parent's laundry nightmare.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/gem-mining/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#9b72cf,#560bad);">[PHOTO: Child at gem mining sluice — holding a sparkling gem up to golden light, face full of wonder]</div></div>
+        <div class="att-body">
+          <h3>Gem Mining</h3>
+          <p>Sift. Discover. Keep your treasure. Every kid leaves richer.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#d4a574,#5c3a1e);">[PHOTO: Kids conquering hay castle — climbing, jumping, sitting atop bales, blue Florida sky behind]</div></div>
+        <div class="att-body">
+          <h3>Hay Castle</h3>
+          <p>Climb it. Conquer it. Declare yourself ruler of the bale.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/arts-music/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#00274c,#14667c,#65afba);">[PHOTO: Live music stage at dusk — performer with guitar, string lights overhead, relaxed crowd of adults with drinks, farm backdrop]</div></div>
+        <div class="att-body">
+          <h3>Live Music Stage</h3>
+          <p>Local artists every Friday, Saturday, and Sunday. Cold drinks nearby.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/activities/arts-music/" class="att-card">
+        <div class="att-img"><div class="img-ph" style="background:linear-gradient(135deg,#f2d5d4,#ee4f8f);">[PHOTO: Local art installation on farm grounds — colorful mural or sculpture with visitors gathered around, interacting]</div></div>
+        <div class="att-body">
+          <h3>Arts &amp; Creative Space</h3>
+          <p>Local artists, rotating installations, live creativity. Make something. Take it home.</p>
+          <span class="att-link">Explore &rarr;</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="att-cta">
+      <a href="/activities/" class="btn btn-navy">See All Attractions</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 6: FOOD & DRINK
+===================================================== -->
+<section id="food-drink">
+  <div class="container">
+
+    <div class="fd-header">
+      <span class="section-label">Eat &amp; Drink</span>
+      <h2>Four Ways to Taste the Farm</h2>
+      <p>From rooftop wine to wood-fired pizza — our Michelin-trained kitchen does it all.</p>
+    </div>
+
+    <div class="venues-grid">
+
+      <!-- The Nest -->
+      <div class="venue-card">
+        <div class="venue-img">
+          <div class="img-ph" style="background:linear-gradient(135deg,#1d3557,#457b9d,#a8dadc);">[PHOTO: The Nest rooftop — candlelit table at golden-hour sunset, wine glasses, farm-to-table plating, panoramic farm views]</div>
+          <span class="venue-tag">Rooftop Dining</span>
+        </div>
+        <div class="venue-body">
+          <h3>The Nest</h3>
+          <p>Rooftop farm-to-table dining and wine with the best views on the island. Every ingredient grown or sourced local. This is the meal you'll talk about on the way home.</p>
+          <a href="/food-drinks/the-nest/" class="venue-link">See Menu &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Twisted Roots -->
+      <div class="venue-card">
+        <div class="venue-img">
+          <div class="img-ph" style="background:linear-gradient(135deg,#2d1b69,#4a3728,#8b5e3c);">[PHOTO: Twisted Roots Tavern bar — craft cocktail being poured, warm amber back-lighting, rustic wood bar, patrons relaxing in background]</div>
+          <span class="venue-tag">Bar &amp; Tavern</span>
+        </div>
+        <div class="venue-body">
+          <h3>Twisted Roots Tavern</h3>
+          <p>Craft beer, cocktails, and cold drinks in the shade. The spot adults came for. The reason they stayed five hours.</p>
+          <a href="/food-drinks/twisted-roots-tavern/" class="venue-link">Explore &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Harvest Crust -->
+      <div class="venue-card">
+        <div class="venue-img">
+          <div class="img-ph" style="background:linear-gradient(135deg,#e05e5e,#c1440c,#7b2d00);">[PHOTO: Wood-fired pizza emerging from stone oven — golden crispy crust, fresh farm toppings, outdoor rustic setting under live oaks]</div>
+          <span class="venue-tag">Wood-Fired Pizza</span>
+        </div>
+        <div class="venue-body">
+          <h3>Harvest Crust Pizzeria</h3>
+          <p>Wood-fired pizza made with farm-fresh ingredients. Eat outside. Eat slowly. Eat twice.</p>
+          <a href="/food-drinks/harvest-crust-pizzeria/" class="venue-link">View Menu &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Flour Shop -->
+      <div class="venue-card">
+        <div class="venue-img">
+          <div class="img-ph" style="background:linear-gradient(135deg,#ffe598,#e9b200,#f29754);">[PHOTO: The Flour Shop — artisan donuts dusted with powdered sugar on wooden board, coffee steam curling upward, warm morning light streaming in]</div>
+          <span class="venue-tag">Coffee &amp; Bakery</span>
+        </div>
+        <div class="venue-body">
+          <h3>The Flour Shop</h3>
+          <p>Fresh donuts, artisan coffee, and baked goods to fuel your morning on the farm. Start here. End here. Come back tomorrow.</p>
+          <a href="/food-drinks/the-flour-shop/" class="venue-link">Learn More &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="fd-cta">
+      <a href="/food-drinks/" class="btn btn-ghost-navy">Explore All Dining &amp; Drinks</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 7: SOCIAL PROOF
+===================================================== -->
+<section id="reviews">
+  <div class="container">
+
+    <div class="reviews-header">
+      <span class="section-label">Real Visitors. Real Reactions.</span>
+      <h2>Don't Take Our Word for It</h2>
+    </div>
+
+    <div class="reviews-grid">
+
+      <!-- Review 1: Vibe -->
+      <div class="review-card">
+        <div class="review-stamp">🌴</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">Very creative spot with food, drinks and live music to please every crowd. So much to do for the kiddos. Lots of space.</p>
+        <p class="review-author">— Rachelle T.</p>
+        <p class="review-source">Google Review</p>
+      </div>
+
+      <!-- Review 2: Family -->
+      <div class="review-card">
+        <div class="review-stamp">☀️</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">Stayed for 5 hours! Absolutely LOVED it! We bought the season pass, because the kids had a blast.</p>
+        <p class="review-author">— Nicole F.</p>
+        <p class="review-source">Google Review</p>
+      </div>
+
+      <!-- Review 3: Press / Dining -->
+      <div class="review-card">
+        <div class="review-stamp">🏆</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">There are few places, if any, in Tampa Bay where families can go and enjoy Michelin-caliber, locally sourced dining while their kids experience the magic of outdoor play.</p>
+        <p class="review-author">— Tampa Bay Parenting Magazine</p>
+        <p class="review-source">Press Coverage</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 8: SUMMER CAMP
+===================================================== -->
+<section id="summer-camp">
+  <div class="camp-inner">
+
+    <!-- Content -->
+    <div class="camp-content">
+      <span class="section-label">Summer 2026</span>
+      <h2>Summer Camp at Ananda Farm</h2>
+      <p class="camp-subhead">Where kids learn, play, and grow — outdoors, all summer long</p>
+      <p>Farm chores. Flower picking. Nature trails. Art projects. Our summer program is built for curious kids who learn best with dirt on their hands. Small groups, real farm life, big adventures.</p>
+      <span class="camp-badge">📅 Sessions available June through August</span>
+      <!-- NOTE TO RYAN: Add Peter the Pelican in camp counselor costume image here if available -->
+      <a href="/events/summer-camp/" class="btn btn-navy">Learn More &amp; Register</a>
+      <span class="camp-urgency">⚡ Spots fill fast — register early</span>
+    </div>
+
+    <!-- Photo -->
+    <div class="camp-photo">
+      <div class="img-ph" style="min-height:500px; background:linear-gradient(135deg,#f29754 0%,#e9b200 35%,#52b788 70%,#2d6a4f 100%);">
+        [PHOTO: Kids at summer camp — group working in garden beds, hands in soil, big smiles. Counselor supervising nearby. Morning light, outdoor, genuine joy. Nothing staged.]
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 9: INSTAGRAM FEED
+===================================================== -->
+<section id="instagram">
+  <div class="container">
+
+    <div class="ig-header">
+      <h2>Meet Us Under the Palm Trees</h2>
+      <p class="ig-handle">@anandafarm &nbsp;·&nbsp; Follow along for farm life, behind-the-scenes, and what's blooming this week</p>
+    </div>
+
+    <div class="ig-grid">
+      <div class="ig-photo"><div class="img-ph" style="background:linear-gradient(135deg,#52b788,#2d6a4f);">📸</div></div>
+      <div class="ig-photo"><div class="img-ph" style="background:linear-gradient(135deg,#ee4f8f,#c9184a);">📸</div></div>
+      <div class="ig-photo"><div class="img-ph" style="background:linear-gradient(135deg,#e9b200,#f29754);">📸</div></div>
+      <div class="ig-photo"><div class="img-ph" style="background:linear-gradient(135deg,#14667c,#65afba);">📸</div></div>
+      <div class="ig-photo"><div class="img-ph" style="background:linear-gradient(135deg,#00274c,#14667c);">📸</div></div>
+      <div class="ig-photo"><div class="img-ph" style="background:linear-gradient(135deg,#ffe598,#e9b200);">📸</div></div>
+    </div>
+
+    <div class="ig-cta">
+      <a href="https://www.instagram.com/anandafarm" class="btn btn-navy" target="_blank" rel="noopener">Follow @AnandaFarm on Instagram</a>
+      <p class="ig-note">📌 Note for Ryan: Install Smash Balloon Social Photo Feed (smashballoon.com) to replace placeholder grid with live auto-updating Instagram feed. Set to compact grid, 6 photos, no captions, square crops.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 10: EMAIL CAPTURE
+===================================================== -->
+<section id="email-capture">
+  <div class="email-inner">
+    <span class="section-label">Stay Connected</span>
+    <h2>Be the First to Know</h2>
+    <p>Get exclusive discounts, early event access, and farm updates — straight from the fields. Subscribers get 15% off their first visit.</p>
+    <form class="email-form" onsubmit="return false;">
+      <input type="text"  name="fname" placeholder="Your first name" autocomplete="given-name" />
+      <input type="email" name="email" placeholder="Your email address" autocomplete="email" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="email-fine">We respect your inbox. Unsubscribe anytime. Worth it, we promise.</p>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 11: FOOTER
+===================================================== -->
+<footer>
+  <div class="footer-grid">
+
+    <!-- Col 1: Brand -->
+    <div class="footer-brand">
+      <!-- Peter the Pelican SVG (stand-in — replace with PNG when available) -->
+      <svg class="footer-peter" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="44" cy="56" rx="20" ry="18" fill="#FFF8EC" opacity="0.9"/>
+        <!-- Head -->
+        <ellipse cx="44" cy="32" rx="14" ry="15" fill="#FFF8EC" opacity="0.95"/>
+        <!-- Beak -->
+        <path d="M58 33 L78 35 L76 40 L58 37 Z" fill="#F29754"/>
+        <!-- Beak pouch -->
+        <ellipse cx="68" cy="39" rx="9" ry="5" fill="#E9B200" opacity="0.85"/>
+        <!-- Eye -->
+        <circle cx="56" cy="27" r="4" fill="#00274C"/>
+        <circle cx="57.2" cy="25.8" r="1.6" fill="white"/>
+        <!-- Wings -->
+        <ellipse cx="28" cy="52" rx="9" ry="16" fill="#65AFBA" opacity="0.55" transform="rotate(-20 28 52)"/>
+        <ellipse cx="60" cy="52" rx="9" ry="16" fill="#65AFBA" opacity="0.55" transform="rotate(20 60 52)"/>
+        <!-- Feet -->
+        <ellipse cx="44" cy="70" rx="12" ry="5.5" fill="#F29754" opacity="0.8"/>
+        <!-- Hat (retro Florida flair) -->
+        <ellipse cx="38" cy="19" rx="9" ry="5" fill="#EE4F8F" opacity="0.85"/>
+        <ellipse cx="38" cy="15" rx="5" ry="7" fill="#EE4F8F" opacity="0.9"/>
+        <!-- Flower on hat -->
+        <circle cx="34" cy="13" r="3.5" fill="#FFE598"/>
+        <circle cx="34" cy="13" r="1.5" fill="#E9B200"/>
+      </svg>
+
+      <p class="footer-logo-name">Ananda Farm</p>
+      <p class="footer-tagline">Happiness Grows Here</p>
+      <p class="footer-desc">A 40-acre tropical agritourism destination on Terra Ceia Island, FL. Year-round farm fun, farm-to-table dining, live music, and community — all in one place.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/anandafarm" class="soc-icon" title="Instagram">IG</a>
+        <a href="https://www.facebook.com/anandafarm" class="soc-icon" title="Facebook">f</a>
+        <a href="https://www.tiktok.com/@anandafarm" class="soc-icon" title="TikTok">TT</a>
+      </div>
+    </div>
+
+    <!-- Col 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/activities/">Things To Do</a></li>
+        <li><a href="/food-drinks/">Eat &amp; Drink</a></li>
+        <li><a href="/events/">Events</a></li>
+        <li><a href="/events/birthday-parties/">Birthday Parties</a></li>
+        <li><a href="/events/summer-camp/">Summer Camp</a></li>
+        <li><a href="/about-us/our-story/">Our Story</a></li>
+        <li><a href="/join-our-team/">Join Our Team</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Visit -->
+    <div class="footer-col">
+      <h4>Plan Your Visit</h4>
+      <div class="footer-hours">
+        <div class="hour-row"><span class="day">Friday</span><span>3:00 – 8:00 pm</span></div>
+        <div class="hour-row"><span class="day">Saturday</span><span>10:00 am – 8:00 pm</span></div>
+        <div class="hour-row"><span class="day">Sunday</span><span>10:00 am – 7:00 pm</span></div>
+      </div>
+      <p class="footer-addr">
+        579 Ken Hubbard Rd<br>
+        Terra Ceia, FL 34250<br><br>
+        45 min from Tampa<br>
+        25 min from Sarasota
+      </p>
+      <a href="https://anandafarm.ticketspice.com/ananda-farm-2026-season" class="footer-tickets">Buy Tickets</a>
+    </div>
+
+    <!-- Col 4: Connect -->
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/anandafarm">Instagram</a></li>
+        <li><a href="https://www.facebook.com/anandafarm">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@anandafarm">TikTok</a></li>
+      </ul>
+      <p style="font-family:var(--font-body);font-size:0.73rem;color:rgba(255,248,236,0.45);margin-top:20px;margin-bottom:12px;">
+        Get farm updates in your inbox:
+      </p>
+      <form class="footer-email-form" onsubmit="return false;">
+        <input type="email" placeholder="your@email.com" autocomplete="email" />
+        <button type="submit">&rarr;</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ananda Farm &nbsp;·&nbsp; 579 Ken Hubbard Rd, Terra Ceia, FL 34250 &nbsp;·&nbsp; All Rights Reserved</p>
+    <p>Made with ♥ on Terra Ceia Island</p>
+  </div>
+
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+  // ---- Sticky nav scroll transition ----
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav-scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  // ---- Mobile nav ----
+  function openMobileNav() {
+    document.getElementById('mobile-nav').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on backdrop click
+  document.getElementById('mobile-nav').addEventListener('click', function(e) {
+    if (e.target === this) closeMobileNav();
+  });
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMobileNav();
+  });
+</script>
+
+</body>
+</html>
